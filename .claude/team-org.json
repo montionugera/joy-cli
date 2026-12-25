@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "repo": "joy-cli",
+  "archetype": "cli-tool",
+  "bypass_threshold": {
+    "max_lines": 250,
+    "max_files": 3
+  },
+  "orchestrator": {
+    "role": "chief_of_staff",
+    "edits_code": false
+  },
+  "lanes": [
+    {
+      "id": "cli",
+      "role": "TypeScript CLI Engineer",
+      "owns": [
+        "src/**",
+        "test/**",
+        "fixtures/**"
+      ],
+      "forbidden": [
+        ".github/**",
+        "docs/**",
+        "README.md",
+        ".claude/team-org.json"
+      ],
+      "verify_cmd": "pnpm test",
+      "model_tier": "standard"
+    }
+  ],
+  "integrator": {
+    "role": "Release & CI Integrator",
+    "owns": [
+      "package.json",
+      "pnpm-lock.yaml",
+      "tsconfig.json",
+      "tsconfig.build.json",
+      "vitest.config.ts",
+      "README.md",
+      "docs/**",
+      ".github/**",
+      ".claude/**",
+      ".gitignore"
+    ],
+    "build_cmd": "pnpm test"
+  },
+  "falsifiers": [
+    {
+      "id": "code-falsifier",
+      "kind": "aios-review-chain",
+      "gate_cmd": "pnpm test",
+      "model_tier": "pro",
+      "veto": true
+    }
+  ],
+  "known_traps": [
+    "montionugera/joy-cli is a PUBLIC repo: every pull_request job on self-hosted runners MUST include a fail-closed fork-PR guard",
+    "Omit PSRW_GATE_SLOTS so gate_lock.py auto-clamps under host swap pressure"
+  ]
+}

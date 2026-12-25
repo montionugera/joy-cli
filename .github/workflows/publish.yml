@@ -17,7 +17,7 @@ permissions:
 jobs:
   build:
     name: Build & Verify Tarball
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.CI_RUNNER || '["self-hosted","linux"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
